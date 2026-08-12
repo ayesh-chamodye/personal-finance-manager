@@ -2,8 +2,6 @@ package com.finance.manager.service;
 
 import com.finance.manager.model.*;
 import com.finance.manager.repository.*;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -12,19 +10,17 @@ import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Service
 public class ReportService {
     private final TransactionRepository transactionRepository;
     private final BudgetRepository budgetRepository;
     private final AccountRepository accountRepository;
 
-    public ReportService(TransactionRepository transactionRepository, BudgetRepository budgetRepository, AccountRepository accountRepository) {
-        this.transactionRepository = transactionRepository;
-        this.budgetRepository = budgetRepository;
-        this.accountRepository = accountRepository;
+    public ReportService() {
+        this.transactionRepository = new TransactionRepository();
+        this.budgetRepository = new BudgetRepository();
+        this.accountRepository = new AccountRepository();
     }
 
-    @Transactional(readOnly = true)
     public Map<String, Object> getMonthlyReport(int year, int month) {
         LocalDate startDate = LocalDate.of(year, month, 1);
         LocalDate endDate = startDate.withDayOfMonth(startDate.lengthOfMonth());

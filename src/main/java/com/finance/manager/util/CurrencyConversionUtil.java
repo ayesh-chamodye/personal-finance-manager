@@ -1,12 +1,9 @@
 package com.finance.manager.util;
 
-import org.springframework.stereotype.Component;
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Map;
 
-@Component
 public class CurrencyConversionUtil {
 
     private static final Map<String, BigDecimal> EXCHANGE_RATES = Map.of(

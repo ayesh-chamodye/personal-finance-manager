@@ -4,20 +4,17 @@ import com.finance.manager.model.SavingsGoal;
 import com.finance.manager.model.Transaction;
 import com.finance.manager.repository.SavingsGoalRepository;
 import com.finance.manager.repository.TransactionRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.List;
 
-@Service
 public class SavingsGoalService {
     private final SavingsGoalRepository savingsGoalRepository;
     private final TransactionRepository transactionRepository;
 
-    public SavingsGoalService(SavingsGoalRepository savingsGoalRepository, TransactionRepository transactionRepository) {
-        this.savingsGoalRepository = savingsGoalRepository;
-        this.transactionRepository = transactionRepository;
+    public SavingsGoalService() {
+        this.savingsGoalRepository = new SavingsGoalRepository();
+        this.transactionRepository = new TransactionRepository();
     }
 
     public List<SavingsGoal> getAllGoals() {
@@ -28,13 +25,11 @@ public class SavingsGoalService {
         return savingsGoalRepository.findById(id).orElseThrow(() -> new RuntimeException("Savings goal not found"));
     }
 
-    @Transactional
     public SavingsGoal createGoal(SavingsGoal goal) {
         goal.setCurrentAmount(BigDecimal.ZERO);
         return savingsGoalRepository.save(goal);
     }
 
-    @Transactional
     public SavingsGoal updateProgress(Long id) {
         SavingsGoal goal = getGoal(id);
         BigDecimal contributions = transactionRepository.findAll().stream()
@@ -45,7 +40,6 @@ public class SavingsGoalService {
         return savingsGoalRepository.save(goal);
     }
 
-    @Transactional
     public SavingsGoal updateGoal(Long id, SavingsGoal updated) {
         SavingsGoal goal = getGoal(id);
         goal.setName(updated.getName());
@@ -56,7 +50,6 @@ public class SavingsGoalService {
         return savingsGoalRepository.save(goal);
     }
 
-    @Transactional
     public void deleteGoal(Long id) {
         savingsGoalRepository.deleteById(id);
     }

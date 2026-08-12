@@ -1,36 +1,14 @@
 package com.finance.manager.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "users")
 public class User {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @NotBlank
-    @Column(unique = true, nullable = false)
     private String username;
-
-    @NotBlank
-    @Column(nullable = false)
     private String password;
-
-    @Email
-    @Column(unique = true, nullable = false)
     private String email;
-
-    @Column(nullable = false)
     private String defaultCurrency = "USD";
-
-    @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
-
-    @Column(nullable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();
 
     public Long getId() { return id; }

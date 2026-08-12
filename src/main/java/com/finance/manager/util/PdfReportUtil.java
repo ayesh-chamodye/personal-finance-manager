@@ -8,14 +8,12 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.UnitValue;
-import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-@Component
 public class PdfReportUtil {
 
     public void generateMonthlyReportPdf(List<Transaction> transactions, BigDecimal totalIncome, BigDecimal totalExpenses, BigDecimal netSavings, File file) throws Exception {

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounts - Personal Finance Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>Finance Manager</h2>
+            <ul>
+                <li><a href="/" class="nav-link" data-page="dashboard">Dashboard</a></li>
+                <li><a href="/pages/accounts.html" class="nav-link active" data-page="accounts">Accounts</a></li>
+                <li><a href="/pages/transactions.html" class="nav-link" data-page="transactions">Transactions</a></li>
+                <li><a href="/pages/categories.html" class="nav-link" data-page="categories">Categories</a></li>
+                <li><a href="/pages/budgets.html" class="nav-link" data-page="budgets">Budgets</a></li>
+                <li><a href="/pages/savings-goals.html" class="nav-link" data-page="savings-goals">Savings Goals</a></li>
+                <li><a href="/pages/recurring-payments.html" class="nav-link" data-page="recurring-payments">Recurring Payments</a></li>
+                <li><a href="/pages/reports.html" class="nav-link" data-page="reports">Reports & Export</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+            <h1>Accounts</h1>
+            <div class="section">
+                <button class="btn" onclick="openModal('account-modal')">Add Account</button>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Type</th>
+                            <th>Currency</th>
+                            <th>Balance</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accounts-list">
+                        <tr><td colspan="5">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Account</h2>
+                <button class="close-btn" onclick="closeModal('account-modal')">&times;</button>
+            </div>
+            <form id="account-form">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select name="type">
+                        <option value="CHECKING">Checking</option>
+                        <option value="SAVINGS">Savings</option>
+                        <option value="CREDIT">Credit</option>
+                        <option value="CASH">Cash</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Currency</label>
+                    <input type="text" name="currency" value="USD" maxlength="3">
+                </div>
+                <div class="form-group">
+                    <label>Initial Balance</label>
+                    <input type="number" name="balance" step="0.01" value="0">
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/pages/accounts.js"></script>
+</body>
+</html>

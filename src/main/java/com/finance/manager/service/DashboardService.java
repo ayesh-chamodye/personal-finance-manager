@@ -2,18 +2,14 @@ package com.finance.manager.service;
 
 import com.finance.manager.model.*;
 import com.finance.manager.repository.*;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Service
 public class DashboardService {
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
@@ -21,17 +17,14 @@ public class DashboardService {
     private final SavingsGoalRepository savingsGoalRepository;
     private final RecurringPaymentRepository recurringPaymentRepository;
 
-    public DashboardService(TransactionRepository transactionRepository, AccountRepository accountRepository,
-                            BudgetRepository budgetRepository, SavingsGoalRepository savingsGoalRepository,
-                            RecurringPaymentRepository recurringPaymentRepository) {
-        this.transactionRepository = transactionRepository;
-        this.accountRepository = accountRepository;
-        this.budgetRepository = budgetRepository;
-        this.savingsGoalRepository = savingsGoalRepository;
-        this.recurringPaymentRepository = recurringPaymentRepository;
+    public DashboardService() {
+        this.transactionRepository = new TransactionRepository();
+        this.accountRepository = new AccountRepository();
+        this.budgetRepository = new BudgetRepository();
+        this.savingsGoalRepository = new SavingsGoalRepository();
+        this.recurringPaymentRepository = new RecurringPaymentRepository();
     }
 
-    @Transactional(readOnly = true)
     public Map<String, Object> getDashboardData() {
         LocalDate today = LocalDate.now();
         LocalDate monthStart = today.withDayOfMonth(1);

@@ -1,53 +1,20 @@
 package com.finance.manager.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "transactions")
 public class Transaction {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @NotBlank
-    @Column(nullable = false)
     private String description;
-
-    @NotNull
-    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal amount;
-
-    @NotBlank
-    @Column(nullable = false)
     private String type = "EXPENSE";
-
-    @Column(nullable = false)
     private LocalDate date = LocalDate.now();
-
-    @Column(length = 1000)
     private String notes;
-
-    @Column(nullable = false)
     private String status = "COMPLETED";
-
-    @NotNull
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "account_id", nullable = false)
     private Account account;
-
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id")
     private Category category;
-
-    @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
-
-    @Column(nullable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();
 
     public Long getId() { return id; }

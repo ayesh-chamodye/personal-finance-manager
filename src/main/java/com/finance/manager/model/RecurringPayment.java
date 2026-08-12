@@ -1,59 +1,22 @@
 package com.finance.manager.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.PositiveOrZero;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "recurring_payments")
 public class RecurringPayment {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
-    @NotBlank
-    @Column(nullable = false)
     private String name;
-
-    @Column(length = 1000)
     private String description;
-
-    @NotNull
-    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal amount;
-
-    @NotBlank
-    @Column(nullable = false)
     private String frequency = "MONTHLY";
-
-    @Column(nullable = false)
     private LocalDate startDate;
-
-    @Column
     private LocalDate endDate;
-
-    @Column(nullable = false)
     private LocalDate nextDueDate;
-
-    @Column(nullable = false)
     private String type = "EXPENSE";
-
-    @Column(nullable = false)
     private String status = "ACTIVE";
-
-    @NotNull
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id", nullable = false)
     private Category category;
-
-    @Column(nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
-
-    @Column(nullable = false)
     private LocalDateTime updatedAt = LocalDateTime.now();
 
     public Long getId() { return id; }

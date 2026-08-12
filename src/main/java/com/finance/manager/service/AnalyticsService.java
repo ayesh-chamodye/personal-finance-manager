@@ -2,29 +2,24 @@ package com.finance.manager.service;
 
 import com.finance.manager.model.*;
 import com.finance.manager.repository.*;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.YearMonth;
 import java.util.*;
 import java.util.stream.Collectors;
 
-@Service
 public class AnalyticsService {
     private final TransactionRepository transactionRepository;
     private final BudgetRepository budgetRepository;
     private final AccountRepository accountRepository;
 
-    public AnalyticsService(TransactionRepository transactionRepository, BudgetRepository budgetRepository, AccountRepository accountRepository) {
-        this.transactionRepository = transactionRepository;
-        this.budgetRepository = budgetRepository;
-        this.accountRepository = accountRepository;
+    public AnalyticsService() {
+        this.transactionRepository = new TransactionRepository();
+        this.budgetRepository = new BudgetRepository();
+        this.accountRepository = new AccountRepository();
     }
 
-    @Transactional(readOnly = true)
     public Map<String, Object> getAnalytics(LocalDate startDate, LocalDate endDate) {
         List<Transaction> transactions = transactionRepository.findByDateBetween(startDate, endDate);
         List<Transaction> expenses = transactions.stream()

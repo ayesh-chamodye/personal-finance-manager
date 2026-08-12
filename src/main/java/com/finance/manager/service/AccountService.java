@@ -4,30 +4,25 @@ import com.finance.manager.model.Account;
 import com.finance.manager.model.Transaction;
 import com.finance.manager.repository.AccountRepository;
 import com.finance.manager.repository.TransactionRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.List;
 
-@Service
 public class AccountService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
 
-    public AccountService(AccountRepository accountRepository, TransactionRepository transactionRepository) {
-        this.accountRepository = accountRepository;
-        this.transactionRepository = transactionRepository;
+    public AccountService() {
+        this.accountRepository = new AccountRepository();
+        this.transactionRepository = new TransactionRepository();
     }
 
-    @Transactional
     public Account createAccount(Account account) {
         account.setBalance(account.getBalance() != null ? account.getBalance() : BigDecimal.ZERO);
         return accountRepository.save(account);
     }
 
-    @Transactional
     public Account updateBalance(Long accountId, BigDecimal amount, String type) {
         Account account = accountRepository.findById(accountId)
                 .orElseThrow(() -> new RuntimeException("Account not found"));
@@ -39,7 +34,6 @@ public class AccountService {
         return accountRepository.save(account);
     }
 
-    @Transactional
     public Transaction addTransaction(Transaction transaction) {
         Account account = transaction.getAccount();
         if (account == null || account.getId() == null) {

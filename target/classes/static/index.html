@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Manager</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="sidebar">
+            <h2>Finance Manager</h2>
+            <ul>
+                <li><a href="/" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+                <li><a href="/pages/accounts.html" class="nav-link" data-page="accounts">Accounts</a></li>
+                <li><a href="/pages/transactions.html" class="nav-link" data-page="transactions">Transactions</a></li>
+                <li><a href="/pages/categories.html" class="nav-link" data-page="categories">Categories</a></li>
+                <li><a href="/pages/budgets.html" class="nav-link" data-page="budgets">Budgets</a></li>
+                <li><a href="/pages/savings-goals.html" class="nav-link" data-page="savings-goals">Savings Goals</a></li>
+                <li><a href="/pages/recurring-payments.html" class="nav-link" data-page="recurring-payments">Recurring Payments</a></li>
+                <li><a href="/pages/reports.html" class="nav-link" data-page="reports">Reports & Export</a></li>
+            </ul>
+        </nav>
+        <main class="content">
+            <div id="page-content">
+                <h1>Dashboard</h1>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Total Balance</h3>
+                        <p class="value" id="total-balance">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Monthly Income</h3>
+                        <p class="value" id="monthly-income">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Monthly Expenses</h3>
+                        <p class="value" id="monthly-expenses">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Net Savings</h3>
+                        <p class="value" id="net-savings">$0.00</p>
+                    </div>
+                    <div class="card">
+                        <h3>Budget Utilization</h3>
+                        <p class="value" id="budget-utilization">0%</p>
+                    </div>
+                    <div class="card">
+                        <h3>Transactions</h3>
+                        <p class="value" id="total-transactions">0</p>
+                    </div>
+                </div>
+                <div class="section">
+                    <h3>Recent Transactions</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Type</th>
+                                <th>Account</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-transactions">
+                            <tr><td colspan="5">No transactions</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

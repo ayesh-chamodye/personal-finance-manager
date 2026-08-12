@@ -2,14 +2,12 @@ package com.finance.manager.util;
 
 import com.finance.manager.model.Transaction;
 import com.opencsv.CSVWriter;
-import org.springframework.stereotype.Component;
 
 import java.io.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-@Component
 public class CsvImportExportUtil {
 
     public void exportTransactionsToCsv(List<Transaction> transactions, File file) throws IOException {

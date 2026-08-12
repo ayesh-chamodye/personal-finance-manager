@@ -4,23 +4,20 @@ import com.finance.manager.model.Account;
 import com.finance.manager.model.Transaction;
 import com.finance.manager.repository.AccountRepository;
 import com.finance.manager.repository.TransactionRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-@Service
 public class TransactionService {
     private final TransactionRepository transactionRepository;
     private final AccountRepository accountRepository;
     private final AccountService accountService;
 
-    public TransactionService(TransactionRepository transactionRepository, AccountRepository accountRepository, AccountService accountService) {
-        this.transactionRepository = transactionRepository;
-        this.accountRepository = accountRepository;
-        this.accountService = accountService;
+    public TransactionService() {
+        this.transactionRepository = new TransactionRepository();
+        this.accountRepository = new AccountRepository();
+        this.accountService = new AccountService();
     }
 
     public List<Transaction> getAllTransactions() {
@@ -42,7 +39,6 @@ public class TransactionService {
         return transactionRepository.findById(id).orElseThrow(() -> new RuntimeException("Transaction not found"));
     }
 
-    @Transactional
     public Transaction createTransaction(Transaction transaction) {
         Account account = transaction.getAccount();
         if (account == null || account.getId() == null) {
@@ -51,7 +47,6 @@ public class TransactionService {
         return accountService.addTransaction(transaction);
     }
 
-    @Transactional
     public Transaction updateTransaction(Long id, Transaction updated) {
         Transaction transaction = getTransaction(id);
         Account oldAccount = transaction.getAccount();
@@ -88,7 +83,6 @@ public class TransactionService {
         return transactionRepository.save(transaction);
     }
 
-    @Transactional
     public void deleteTransaction(Long id) {
         Transaction transaction = getTransaction(id);
         Account account = transaction.getAccount();

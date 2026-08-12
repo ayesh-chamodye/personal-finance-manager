@@ -6,23 +6,20 @@ import com.finance.manager.model.Transaction;
 import com.finance.manager.repository.BudgetRepository;
 import com.finance.manager.repository.CategoryRepository;
 import com.finance.manager.repository.TransactionRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-@Service
 public class BudgetService {
     private final BudgetRepository budgetRepository;
     private final TransactionRepository transactionRepository;
     private final CategoryRepository categoryRepository;
 
-    public BudgetService(BudgetRepository budgetRepository, TransactionRepository transactionRepository, CategoryRepository categoryRepository) {
-        this.budgetRepository = budgetRepository;
-        this.transactionRepository = transactionRepository;
-        this.categoryRepository = categoryRepository;
+    public BudgetService() {
+        this.budgetRepository = new BudgetRepository();
+        this.transactionRepository = new TransactionRepository();
+        this.categoryRepository = new CategoryRepository();
     }
 
     public List<Budget> getAllBudgets() {
@@ -33,7 +30,6 @@ public class BudgetService {
         return budgetRepository.findById(id).orElseThrow(() -> new RuntimeException("Budget not found"));
     }
 
-    @Transactional
     public Budget createBudget(Budget budget) {
         Category category = categoryRepository.findById(budget.getCategory().getId())
                 .orElseThrow(() -> new RuntimeException("Category not found"));
@@ -42,7 +38,6 @@ public class BudgetService {
         return budgetRepository.save(budget);
     }
 
-    @Transactional
     public Budget updateSpent(Long id) {
         Budget budget = getBudget(id);
         List<Transaction> transactions = transactionRepository.findByDateBetween(budget.getStartDate(), budget.getEndDate());
@@ -54,7 +49,6 @@ public class BudgetService {
         return budgetRepository.save(budget);
     }
 
-    @Transactional
     public Budget updateBudget(Long id, Budget updated) {
         Budget budget = getBudget(id);
         budget.setName(updated.getName());
@@ -67,7 +61,6 @@ public class BudgetService {
         return budgetRepository.save(budget);
     }
 
-    @Transactional
     public void deleteBudget(Long id) {
         budgetRepository.deleteById(id);
     }
