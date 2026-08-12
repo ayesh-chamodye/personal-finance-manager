@@ -37,16 +37,19 @@ public class MainFrame extends JFrame {
     private void initializeUI() {
         setTitle("Personal Finance Manager");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(1200, 800);
+        setSize(1400, 900);
         setLocationRelativeTo(null);
+        getContentPane().setBackground(ModernUI.BG);
 
         JPanel mainPanel = new JPanel(new BorderLayout());
+        mainPanel.setBackground(ModernUI.BG);
 
-        JPanel menuPanel = createMenuPanel();
+        JPanel menuPanel = createModernSidebar();
         mainPanel.add(menuPanel, BorderLayout.WEST);
 
         cardLayout = new CardLayout();
         contentPanel = new JPanel(cardLayout);
+        contentPanel.setBackground(ModernUI.BG);
 
         contentPanel.add(dashboardPanel, "dashboard");
         contentPanel.add(accountsPanel, "accounts");
@@ -62,11 +65,19 @@ public class MainFrame extends JFrame {
         add(mainPanel);
     }
 
-    private JPanel createMenuPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
-        panel.setBackground(new Color(44, 62, 80));
-        panel.setPreferredSize(new Dimension(200, 0));
+    private JPanel createModernSidebar() {
+        JPanel sidebar = new JPanel();
+        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
+        sidebar.setBackground(ModernUI.SIDEBAR);
+        sidebar.setPreferredSize(new Dimension(240, 0));
+        sidebar.setBorder(BorderFactory.createEmptyBorder(20, 0, 20, 0));
+
+        JLabel logoLabel = new JLabel("  Finance Manager");
+        logoLabel.setFont(new Font("Segoe UI", Font.BOLD, 18));
+        logoLabel.setForeground(Color.WHITE);
+        logoLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
+        logoLabel.setBorder(BorderFactory.createEmptyBorder(0, 15, 30, 0));
+        sidebar.add(logoLabel);
 
         String[] menuItems = {
                 "Dashboard", "Accounts", "Transactions", "Categories",
@@ -79,27 +90,67 @@ public class MainFrame extends JFrame {
         };
 
         for (int i = 0; i < menuItems.length; i++) {
-            JButton button = new JButton(menuItems[i]);
-            button.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
-            button.setMaximumSize(new Dimension(200, 40));
-            button.setBackground(new Color(52, 73, 94));
-            button.setForeground(Color.WHITE);
-            button.setBorderPainted(false);
-            button.setFocusPainted(false);
-            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-            final String key = keys[i];
-            button.addActionListener(new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                    showPanel(key);
-                }
-            });
-            panel.add(Box.createRigidArea(new Dimension(0, 5)));
-            panel.add(button);
+            JButton button = createSidebarButton(menuItems[i], keys[i]);
+            sidebar.add(button);
+            sidebar.add(Box.createRigidArea(new Dimension(0, 4)));
         }
 
-        panel.add(Box.createVerticalGlue());
-        return panel;
+        sidebar.add(Box.createVerticalGlue());
+        return sidebar;
+    }
+
+    private JButton createSidebarButton(String text, String key) {
+        JButton button = new JButton(text);
+        button.setAlignmentX(Component.LEFT_ALIGNMENT);
+        button.setMaximumSize(new Dimension(240, 45));
+        button.setBackground(null);
+        button.setForeground(new Color(148, 163, 184));
+        button.setFont(ModernUI.FONT_BODY);
+        button.setBorder(BorderFactory.createEmptyBorder(12, 20, 12, 20));
+        button.setFocusPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setHorizontalAlignment(SwingConstants.LEFT);
+
+        button.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                if (!button.getBackground().equals(ModernUI.SIDEBAR_HOVER)) {
+                    button.setBackground(ModernUI.SIDEBAR_HOVER);
+                    button.setForeground(Color.WHITE);
+                }
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                if (!button.getBackground().equals(ModernUI.PRIMARY)) {
+                    button.setBackground(null);
+                    button.setForeground(new Color(148, 163, 184));
+                }
+            }
+        });
+
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showPanel(key);
+                updateSidebarSelection(button);
+            }
+        });
+
+        return button;
+    }
+
+    private void updateSidebarSelection(JButton selectedButton) {
+        Component[] components = ((JPanel) selectedButton.getParent()).getComponents();
+        for (Component comp : components) {
+            if (comp instanceof JButton btn) {
+                if (btn == selectedButton) {
+                    btn.setBackground(ModernUI.SIDEBAR_HOVER);
+                    btn.setForeground(Color.WHITE);
+                } else {
+                    btn.setBackground(null);
+                    btn.setForeground(new Color(148, 163, 184));
+                }
+            }
+        }
     }
 
     private void showPanel(String key) {

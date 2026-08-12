@@ -31,28 +31,43 @@ public class ReportsPanel extends JPanel {
     }
 
     private void initializeUI() {
-        setLayout(new GridLayout(5, 1, 10, 10));
-        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        setLayout(new GridLayout(3, 2, 15, 15));
+        setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        setBackground(ModernUI.BG);
 
-        JButton monthlyReportButton = new JButton("Generate Monthly Report");
-        monthlyReportButton.addActionListener(e -> generateMonthlyReport());
-        add(monthlyReportButton);
+        add(createFeatureCard("Monthly Report", "Generate financial report", e -> generateMonthlyReport()));
+        add(createFeatureCard("Analytics", "View spending analytics", e -> viewAnalytics()));
+        add(createFeatureCard("Export CSV", "Export transactions", e -> exportCsv()));
+        add(createFeatureCard("Import CSV", "Import transactions", e -> importCsv()));
+        add(createFeatureCard("Convert Currency", "Currency conversion", e -> convertCurrency()));
+        add(createFeatureCard("PDF Report", "Generate PDF report", e -> generatePdfReport()));
+    }
 
-        JButton analyticsButton = new JButton("View Analytics");
-        analyticsButton.addActionListener(e -> viewAnalytics());
-        add(analyticsButton);
+    private JPanel createFeatureCard(String title, String description, java.awt.event.ActionListener listener) {
+        JPanel card = ModernUI.createCard();
+        card.setLayout(new BorderLayout());
+        card.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        card.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                listener.actionPerformed(null);
+            }
+        });
 
-        JButton exportCsvButton = new JButton("Export Transactions to CSV");
-        exportCsvButton.addActionListener(e -> exportCsv());
-        add(exportCsvButton);
+        JLabel titleLabel = new JLabel(title);
+        titleLabel.setFont(ModernUI.FONT_BOLD);
+        titleLabel.setForeground(ModernUI.TEXT);
 
-        JButton importCsvButton = new JButton("Import Transactions from CSV");
-        importCsvButton.addActionListener(e -> importCsv());
-        add(importCsvButton);
+        JLabel descLabel = new JLabel(description);
+        descLabel.setFont(ModernUI.FONT_BODY);
+        descLabel.setForeground(ModernUI.TEXT_SECONDARY);
 
-        JButton convertCurrencyButton = new JButton("Convert Currency");
-        convertCurrencyButton.addActionListener(e -> convertCurrency());
-        add(convertCurrencyButton);
+        JPanel textPanel = new JPanel(new GridLayout(2, 1));
+        textPanel.setBackground(ModernUI.CARD);
+        textPanel.add(titleLabel);
+        textPanel.add(descLabel);
+
+        card.add(textPanel, BorderLayout.CENTER);
+        return card;
     }
 
     private void generateMonthlyReport() {
@@ -61,10 +76,7 @@ public class ReportsPanel extends JPanel {
         try {
             java.util.Map<String, Object> report = reportService.getMonthlyReport(
                     Integer.parseInt(year), Integer.parseInt(month));
-            JTextArea textArea = new JTextArea(20, 60);
-            textArea.setText(report.toString());
-            JScrollPane scrollPane = new JScrollPane(textArea);
-            JOptionPane.showMessageDialog(this, scrollPane, "Monthly Report", JOptionPane.INFORMATION_MESSAGE);
+            showResultDialog("Monthly Report", report.toString());
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -76,10 +88,7 @@ public class ReportsPanel extends JPanel {
         try {
             java.util.Map<String, Object> analytics = analyticsService.getAnalytics(
                     java.time.LocalDate.parse(startDate), java.time.LocalDate.parse(endDate));
-            JTextArea textArea = new JTextArea(20, 60);
-            textArea.setText(analytics.toString());
-            JScrollPane scrollPane = new JScrollPane(textArea);
-            JOptionPane.showMessageDialog(this, scrollPane, "Analytics", JOptionPane.INFORMATION_MESSAGE);
+            showResultDialog("Analytics", analytics.toString());
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
@@ -124,6 +133,40 @@ public class ReportsPanel extends JPanel {
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
+    }
+
+    private void generatePdfReport() {
+        JFileChooser fileChooser = new JFileChooser();
+        fileChooser.setSelectedFile(new File("report.pdf"));
+        if (fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
+            try {
+                java.util.List<com.finance.manager.model.Transaction> transactions =
+                        transactionService.getAllTransactions();
+                BigDecimal totalIncome = transactions.stream()
+                        .filter(t -> "INCOME".equals(t.getType()))
+                        .map(t -> t.getAmount())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+                BigDecimal totalExpenses = transactions.stream()
+                        .filter(t -> "EXPENSE".equals(t.getType()))
+                        .map(t -> t.getAmount())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
+                BigDecimal netSavings = totalIncome.subtract(totalExpenses);
+
+                pdfUtil.generateMonthlyReportPdf(transactions, totalIncome, totalExpenses, netSavings, fileChooser.getSelectedFile());
+                JOptionPane.showMessageDialog(this, "PDF generated successfully!");
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
+
+    private void showResultDialog(String title, String content) {
+        JTextArea textArea = new JTextArea(20, 60);
+        textArea.setText(content);
+        textArea.setFont(ModernUI.FONT_BODY);
+        textArea.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(textArea);
+        JOptionPane.showMessageDialog(this, scrollPane, title, JOptionPane.INFORMATION_MESSAGE);
     }
 
     public void refresh() {

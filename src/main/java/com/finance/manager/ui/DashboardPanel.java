@@ -31,57 +31,68 @@ public class DashboardPanel extends JPanel {
     }
 
     private void initializeUI() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        setLayout(new BorderLayout(15, 15));
+        setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        setBackground(ModernUI.BG);
 
-        JPanel statsPanel = new JPanel(new GridLayout(2, 3, 10, 10));
+        JPanel statsPanel = new JPanel(new GridLayout(2, 3, 15, 15));
+        statsPanel.setBackground(ModernUI.BG);
 
-        totalBalanceLabel = createStatCard("Total Balance", "$0.00");
-        monthlyIncomeLabel = createStatCard("Monthly Income", "$0.00");
-        monthlyExpensesLabel = createStatCard("Monthly Expenses", "$0.00");
-        netSavingsLabel = createStatCard("Net Savings", "$0.00");
-        budgetUtilizationLabel = createStatCard("Budget Utilization", "0%");
-        totalTransactionsLabel = createStatCard("Transactions", "0");
+        totalBalanceLabel = createStatCardLabel("Total Balance", "$0.00", ModernUI.PRIMARY);
+        monthlyIncomeLabel = createStatCardLabel("Monthly Income", "$0.00", ModernUI.SUCCESS);
+        monthlyExpensesLabel = createStatCardLabel("Monthly Expenses", "$0.00", ModernUI.DANGER);
+        netSavingsLabel = createStatCardLabel("Net Savings", "$0.00", ModernUI.SUCCESS);
+        budgetUtilizationLabel = createStatCardLabel("Budget Utilization", "0%", ModernUI.WARNING);
+        totalTransactionsLabel = createStatCardLabel("Transactions", "0", ModernUI.TEXT);
 
-        statsPanel.add(totalBalanceLabel);
-        statsPanel.add(monthlyIncomeLabel);
-        statsPanel.add(monthlyExpensesLabel);
-        statsPanel.add(netSavingsLabel);
-        statsPanel.add(budgetUtilizationLabel);
-        statsPanel.add(totalTransactionsLabel);
+        statsPanel.add(createStatCard("Total Balance", totalBalanceLabel, ModernUI.PRIMARY));
+        statsPanel.add(createStatCard("Monthly Income", monthlyIncomeLabel, ModernUI.SUCCESS));
+        statsPanel.add(createStatCard("Monthly Expenses", monthlyExpensesLabel, ModernUI.DANGER));
+        statsPanel.add(createStatCard("Net Savings", netSavingsLabel, new Color(34, 197, 94)));
+        statsPanel.add(createStatCard("Budget Utilization", budgetUtilizationLabel, ModernUI.WARNING));
+        statsPanel.add(createStatCard("Transactions", totalTransactionsLabel, ModernUI.TEXT));
 
         add(statsPanel, BorderLayout.NORTH);
 
         JPanel tablePanel = new JPanel(new BorderLayout());
-        tablePanel.setBorder(BorderFactory.createTitledBorder("Recent Transactions"));
+        tablePanel.setBackground(ModernUI.CARD);
+        tablePanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ModernUI.BORDER),
+                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        ));
+
+        JLabel tableTitle = new JLabel("Recent Transactions");
+        tableTitle.setFont(ModernUI.FONT_TITLE);
+        tableTitle.setForeground(ModernUI.TEXT);
+        tableTitle.setBorder(BorderFactory.createEmptyBorder(0, 0, 15, 0));
+        tablePanel.add(tableTitle, BorderLayout.NORTH);
 
         String[] columns = {"Date", "Description", "Amount", "Type", "Account"};
         recentTransactionsTable = new JTable(new DefaultTableModel(columns, 0));
-        JScrollPane scrollPane = new JScrollPane(recentTransactionsTable);
+        tablePanel.add(ModernUI.createStyledTable(recentTransactionsTable), BorderLayout.CENTER);
 
-        tablePanel.add(scrollPane, BorderLayout.CENTER);
         add(tablePanel, BorderLayout.CENTER);
     }
 
-    private JLabel createStatCard(String title, String value) {
-        JPanel panel = new JPanel(new BorderLayout());
-        panel.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
-        panel.setBackground(Color.WHITE);
+    private JPanel createStatCard(String title, JLabel valueLabel, Color color) {
+        JPanel card = ModernUI.createCard();
+        card.setLayout(new BorderLayout());
 
         JLabel titleLabel = new JLabel(title);
-        titleLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-        titleLabel.setForeground(Color.GRAY);
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 10, 5, 10));
+        titleLabel.setFont(ModernUI.FONT_HEADER);
+        titleLabel.setForeground(ModernUI.TEXT_SECONDARY);
+        titleLabel.setBorder(BorderFactory.createEmptyBorder(0, 0, 10, 0));
 
-        JLabel valueLabel = new JLabel(value);
-        valueLabel.setFont(new Font("Arial", Font.BOLD, 24));
-        valueLabel.setForeground(new Color(44, 62, 80));
-        valueLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 10, 10));
+        valueLabel.setFont(new Font("Segoe UI", Font.BOLD, 28));
+        valueLabel.setForeground(color);
 
-        panel.add(titleLabel, BorderLayout.NORTH);
-        panel.add(valueLabel, BorderLayout.CENTER);
+        card.add(titleLabel, BorderLayout.NORTH);
+        card.add(valueLabel, BorderLayout.CENTER);
+        return card;
+    }
 
-        return valueLabel;
+    private JLabel createStatCardLabel(String title, String value, Color color) {
+        return new JLabel(value);
     }
 
     public void refresh() {

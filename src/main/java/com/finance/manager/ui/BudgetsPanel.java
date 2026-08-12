@@ -25,22 +25,32 @@ public class BudgetsPanel extends JPanel {
     }
 
     private void initializeUI() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        setLayout(new BorderLayout(15, 15));
+        setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        setBackground(ModernUI.BG);
 
-        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton addButton = new JButton("Add Budget");
+        JButton addButton = ModernUI.createPrimaryButton("+ Add Budget");
         addButton.addActionListener(e -> showAddDialog());
-        topPanel.add(addButton);
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setBackground(ModernUI.BG);
+        topPanel.add(addButton, BorderLayout.EAST);
 
         add(topPanel, BorderLayout.NORTH);
 
         String[] columns = {"Name", "Category", "Amount", "Spent", "Start Date", "End Date", "Status"};
         tableModel = new DefaultTableModel(columns, 0);
         budgetsTable = new JTable(tableModel);
-        JScrollPane scrollPane = new JScrollPane(budgetsTable);
 
-        add(scrollPane, BorderLayout.CENTER);
+        JPanel tableContainer = new JPanel(new BorderLayout());
+        tableContainer.setBackground(ModernUI.CARD);
+        tableContainer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ModernUI.BORDER),
+                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        ));
+        tableContainer.add(ModernUI.createStyledTable(budgetsTable), BorderLayout.CENTER);
+
+        add(tableContainer, BorderLayout.CENTER);
     }
 
     public void refresh() {
@@ -64,39 +74,70 @@ public class BudgetsPanel extends JPanel {
     }
 
     private void showAddDialog() {
-        JDialog dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(this), "Add Budget", true);
-        dialog.setSize(500, 400);
-        dialog.setLocationRelativeTo(this);
-        dialog.setLayout(new GridLayout(7, 2, 10, 10));
+        JDialog dialog = ModernUI.createStyledDialog((Frame) SwingUtilities.getWindowAncestor(this), "Add Budget");
+        dialog.setSize(600, 500);
 
-        dialog.add(new JLabel("Name:"));
-        JTextField nameField = new JTextField();
-        dialog.add(nameField);
+        JPanel formPanel = ModernUI.createFormPanel();
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(8, 8, 8, 8);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        dialog.add(new JLabel("Category:"));
+        gbc.gridx = 0; gbc.gridy = 0;
+        formPanel.add(createLabel("Name:"), gbc);
+        gbc.gridx = 1;
+        JTextField nameField = createTextField();
+        formPanel.add(nameField, gbc);
+
+        gbc.gridx = 0; gbc.gridy = 1;
+        formPanel.add(createLabel("Category:"), gbc);
+        gbc.gridx = 1;
         java.util.List<Category> categories = categoryService.getAllCategories();
         String[] categoryNames = categories.stream().map(Category::getName).toArray(String[]::new);
         JComboBox<String> categoryCombo = new JComboBox<>(categoryNames);
-        dialog.add(categoryCombo);
+        ModernUI.styleFormField(categoryCombo);
+        formPanel.add(categoryCombo, gbc);
 
-        dialog.add(new JLabel("Amount:"));
-        JTextField amountField = new JTextField();
-        dialog.add(amountField);
+        gbc.gridx = 0; gbc.gridy = 2;
+        formPanel.add(createLabel("Amount:"), gbc);
+        gbc.gridx = 1;
+        JTextField amountField = createTextField();
+        formPanel.add(amountField, gbc);
 
-        dialog.add(new JLabel("Start Date:"));
-        JTextField startDateField = new JTextField(LocalDate.now().toString());
-        dialog.add(startDateField);
+        gbc.gridx = 0; gbc.gridy = 3;
+        formPanel.add(createLabel("Start Date:"), gbc);
+        gbc.gridx = 1;
+        JTextField startDateField = createTextField(LocalDate.now().toString());
+        formPanel.add(startDateField, gbc);
 
-        dialog.add(new JLabel("End Date:"));
-        JTextField endDateField = new JTextField(LocalDate.now().plusMonths(1).toString());
-        dialog.add(endDateField);
+        gbc.gridx = 0; gbc.gridy = 4;
+        formPanel.add(createLabel("End Date:"), gbc);
+        gbc.gridx = 1;
+        JTextField endDateField = createTextField(LocalDate.now().plusMonths(1).toString());
+        formPanel.add(endDateField, gbc);
 
-        dialog.add(new JLabel("Status:"));
-        String[] statuses = {"ACTIVE", "INACTIVE"};
-        JComboBox<String> statusCombo = new JComboBox<>(statuses);
-        dialog.add(statusCombo);
+        gbc.gridx = 0; gbc.gridy = 5;
+        formPanel.add(createLabel("Status:"), gbc);
+        gbc.gridx = 1;
+        JComboBox<String> statusCombo = new JComboBox<>(new String[]{"ACTIVE", "INACTIVE"});
+        ModernUI.styleFormField(statusCombo);
+        formPanel.add(statusCombo, gbc);
 
-        JButton saveButton = new JButton("Save");
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(ModernUI.CARD);
+        JButton saveButton = ModernUI.createPrimaryButton("Save");
+        JButton cancelButton = new JButton("Cancel");
+        cancelButton.setBackground(ModernUI.BORDER);
+        cancelButton.setForeground(ModernUI.TEXT);
+        cancelButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        cancelButton.setFocusPainted(false);
+        cancelButton.addActionListener(e -> dialog.dispose());
+
+        buttonPanel.add(saveButton);
+        buttonPanel.add(cancelButton);
+
+        dialog.add(formPanel, BorderLayout.CENTER);
+        dialog.add(buttonPanel, BorderLayout.SOUTH);
+
         saveButton.addActionListener(e -> {
             Budget budget = new Budget();
             budget.setName(nameField.getText());
@@ -110,8 +151,24 @@ public class BudgetsPanel extends JPanel {
             refresh();
             dialog.dispose();
         });
-        dialog.add(saveButton);
 
         dialog.setVisible(true);
+    }
+
+    private JLabel createLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(ModernUI.FONT_BOLD);
+        label.setForeground(ModernUI.TEXT);
+        return label;
+    }
+
+    private JTextField createTextField(String defaultValue) {
+        JTextField field = new JTextField(defaultValue, 15);
+        ModernUI.styleFormField(field);
+        return field;
+    }
+
+    private JTextField createTextField() {
+        return createTextField("");
     }
 }

@@ -31,6 +31,7 @@
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/CategoriesPanel.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/DashboardPanel.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/MainFrame.java
+/run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/ModernUI.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/RecurringPaymentsPanel.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/ReportsPanel.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/ui/SavingsGoalsPanel.java
@@ -38,5 +39,6 @@
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/util/BackupUtil.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/util/CsvImportExportUtil.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/util/CurrencyConversionUtil.java
+/run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/util/DataSeeder.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/util/Database.java
 /run/media/ayesh/HDD/portfolio/personal-finance-manager/src/main/java/com/finance/manager/util/PdfReportUtil.java

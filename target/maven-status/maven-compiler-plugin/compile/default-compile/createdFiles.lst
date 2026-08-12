@@ -1,6 +1,7 @@
 com/finance/manager/model/SavingsGoal.class
 com/finance/manager/model/Account.class
 com/finance/manager/PersonalFinanceManagerApplication.class
+com/finance/manager/util/DataSeeder.class
 com/finance/manager/util/Database.class
 com/finance/manager/service/TransactionService.class
 com/finance/manager/ui/RecurringPaymentsPanel.class
@@ -16,6 +17,7 @@ com/finance/manager/ui/TransactionsPanel.class
 com/finance/manager/service/DashboardService.class
 com/finance/manager/service/SavingsGoalService.class
 com/finance/manager/ui/AccountsPanel.class
+com/finance/manager/ui/ModernUI.class
 com/finance/manager/service/ReportService.class
 com/finance/manager/model/Transaction.class
 com/finance/manager/repository/TransactionRepository.class
@@ -24,11 +26,13 @@ com/finance/manager/repository/RecurringPaymentRepository.class
 com/finance/manager/ui/SavingsGoalsPanel.class
 com/finance/manager/dto/DashboardResponse.class
 com/finance/manager/service/CategoryService.class
+com/finance/manager/ui/ReportsPanel$1.class
 com/finance/manager/util/BackupUtil.class
 com/finance/manager/util/CurrencyConversionUtil.class
 com/finance/manager/repository/BudgetRepository.class
 com/finance/manager/repository/SavingsGoalRepository.class
 com/finance/manager/model/RecurringPayment.class
+com/finance/manager/ui/MainFrame$2.class
 com/finance/manager/model/User.class
 com/finance/manager/service/BudgetService.class
 com/finance/manager/ui/DashboardPanel.class

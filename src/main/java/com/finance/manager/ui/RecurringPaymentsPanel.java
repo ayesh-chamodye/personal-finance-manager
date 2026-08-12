@@ -25,22 +25,32 @@ public class RecurringPaymentsPanel extends JPanel {
     }
 
     private void initializeUI() {
-        setLayout(new BorderLayout(10, 10));
-        setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        setLayout(new BorderLayout(15, 15));
+        setBorder(BorderFactory.createEmptyBorder(25, 25, 25, 25));
+        setBackground(ModernUI.BG);
 
-        JPanel topPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JButton addButton = new JButton("Add Recurring Payment");
+        JButton addButton = ModernUI.createPrimaryButton("+ Add Recurring Payment");
         addButton.addActionListener(e -> showAddDialog());
-        topPanel.add(addButton);
+
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setBackground(ModernUI.BG);
+        topPanel.add(addButton, BorderLayout.EAST);
 
         add(topPanel, BorderLayout.NORTH);
 
         String[] columns = {"Name", "Amount", "Frequency", "Next Due", "Type", "Status"};
         tableModel = new DefaultTableModel(columns, 0);
         paymentsTable = new JTable(tableModel);
-        JScrollPane scrollPane = new JScrollPane(paymentsTable);
 
-        add(scrollPane, BorderLayout.CENTER);
+        JPanel tableContainer = new JPanel(new BorderLayout());
+        tableContainer.setBackground(ModernUI.CARD);
+        tableContainer.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ModernUI.BORDER),
+                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+        ));
+        tableContainer.add(ModernUI.createStyledTable(paymentsTable), BorderLayout.CENTER);
+
+        add(tableContainer, BorderLayout.CENTER);
     }
 
     public void refresh() {
@@ -63,44 +73,77 @@ public class RecurringPaymentsPanel extends JPanel {
     }
 
     private void showAddDialog() {
-        JDialog dialog = new JDialog((Frame) SwingUtilities.getWindowAncestor(this), "Add Recurring Payment", true);
-        dialog.setSize(500, 400);
-        dialog.setLocationRelativeTo(this);
-        dialog.setLayout(new GridLayout(8, 2, 10, 10));
+        JDialog dialog = ModernUI.createStyledDialog((Frame) SwingUtilities.getWindowAncestor(this), "Add Recurring Payment");
+        dialog.setSize(600, 500);
 
-        dialog.add(new JLabel("Name:"));
-        JTextField nameField = new JTextField();
-        dialog.add(nameField);
+        JPanel formPanel = ModernUI.createFormPanel();
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(8, 8, 8, 8);
+        gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        dialog.add(new JLabel("Amount:"));
-        JTextField amountField = new JTextField();
-        dialog.add(amountField);
+        gbc.gridx = 0; gbc.gridy = 0;
+        formPanel.add(createLabel("Name:"), gbc);
+        gbc.gridx = 1;
+        JTextField nameField = createTextField();
+        formPanel.add(nameField, gbc);
 
-        dialog.add(new JLabel("Frequency:"));
-        String[] frequencies = {"DAILY", "WEEKLY", "MONTHLY", "QUARTERLY"};
-        JComboBox<String> freqCombo = new JComboBox<>(frequencies);
-        dialog.add(freqCombo);
+        gbc.gridx = 0; gbc.gridy = 1;
+        formPanel.add(createLabel("Amount:"), gbc);
+        gbc.gridx = 1;
+        JTextField amountField = createTextField();
+        formPanel.add(amountField, gbc);
 
-        dialog.add(new JLabel("Start Date:"));
-        JTextField startDateField = new JTextField(LocalDate.now().toString());
-        dialog.add(startDateField);
+        gbc.gridx = 0; gbc.gridy = 2;
+        formPanel.add(createLabel("Frequency:"), gbc);
+        gbc.gridx = 1;
+        JComboBox<String> freqCombo = new JComboBox<>(new String[]{"DAILY", "WEEKLY", "MONTHLY", "QUARTERLY"});
+        ModernUI.styleFormField(freqCombo);
+        formPanel.add(freqCombo, gbc);
 
-        dialog.add(new JLabel("Next Due Date:"));
-        JTextField nextDueField = new JTextField(LocalDate.now().toString());
-        dialog.add(nextDueField);
+        gbc.gridx = 0; gbc.gridy = 3;
+        formPanel.add(createLabel("Start Date:"), gbc);
+        gbc.gridx = 1;
+        JTextField startDateField = createTextField(LocalDate.now().toString());
+        formPanel.add(startDateField, gbc);
 
-        dialog.add(new JLabel("Type:"));
-        String[] types = {"EXPENSE", "INCOME"};
-        JComboBox<String> typeCombo = new JComboBox<>(types);
-        dialog.add(typeCombo);
+        gbc.gridx = 0; gbc.gridy = 4;
+        formPanel.add(createLabel("Next Due Date:"), gbc);
+        gbc.gridx = 1;
+        JTextField nextDueField = createTextField(LocalDate.now().toString());
+        formPanel.add(nextDueField, gbc);
 
-        dialog.add(new JLabel("Category:"));
+        gbc.gridx = 0; gbc.gridy = 5;
+        formPanel.add(createLabel("Type:"), gbc);
+        gbc.gridx = 1;
+        JComboBox<String> typeCombo = new JComboBox<>(new String[]{"EXPENSE", "INCOME"});
+        ModernUI.styleFormField(typeCombo);
+        formPanel.add(typeCombo, gbc);
+
+        gbc.gridx = 0; gbc.gridy = 6;
+        formPanel.add(createLabel("Category:"), gbc);
+        gbc.gridx = 1;
         java.util.List<Category> categories = categoryService.getAllCategories();
         String[] categoryNames = categories.stream().map(Category::getName).toArray(String[]::new);
         JComboBox<String> categoryCombo = new JComboBox<>(categoryNames);
-        dialog.add(categoryCombo);
+        ModernUI.styleFormField(categoryCombo);
+        formPanel.add(categoryCombo, gbc);
 
-        JButton saveButton = new JButton("Save");
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setBackground(ModernUI.CARD);
+        JButton saveButton = ModernUI.createPrimaryButton("Save");
+        JButton cancelButton = new JButton("Cancel");
+        cancelButton.setBackground(ModernUI.BORDER);
+        cancelButton.setForeground(ModernUI.TEXT);
+        cancelButton.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        cancelButton.setFocusPainted(false);
+        cancelButton.addActionListener(e -> dialog.dispose());
+
+        buttonPanel.add(saveButton);
+        buttonPanel.add(cancelButton);
+
+        dialog.add(formPanel, BorderLayout.CENTER);
+        dialog.add(buttonPanel, BorderLayout.SOUTH);
+
         saveButton.addActionListener(e -> {
             RecurringPayment payment = new RecurringPayment();
             payment.setName(nameField.getText());
@@ -115,8 +158,24 @@ public class RecurringPaymentsPanel extends JPanel {
             refresh();
             dialog.dispose();
         });
-        dialog.add(saveButton);
 
         dialog.setVisible(true);
+    }
+
+    private JLabel createLabel(String text) {
+        JLabel label = new JLabel(text);
+        label.setFont(ModernUI.FONT_BOLD);
+        label.setForeground(ModernUI.TEXT);
+        return label;
+    }
+
+    private JTextField createTextField(String defaultValue) {
+        JTextField field = new JTextField(defaultValue, 15);
+        ModernUI.styleFormField(field);
+        return field;
+    }
+
+    private JTextField createTextField() {
+        return createTextField("");
     }
 }
